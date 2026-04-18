@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Trapiche – Orden de Trabajo</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1A5C;
+    --navy-dark: #060E3A;
+    --navy-mid: #142480;
+    --blue-accent: #1E40FF;
+    --gold: #C9A84C;
+    --white: #FFFFFF;
+    --off-white: #F4F6FA;
+    --border: #D0D7E8;
+    --text-main: #0D1B4B;
+    --text-muted: #6B7A9E;
+    --success: #0A8A5C;
+    --error: #C0392B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--off-white);
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+
+  .header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--navy-mid);
+    opacity: 0.4;
+  }
+
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-box {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+  }
+
+  .header-title {
+    color: var(--white);
+  }
+
+  .header-title h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .header-title p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+
+  .form-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  .section-block {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label .dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 18px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+  }
+
+  label .req {
+    color: var(--gold);
+    margin-left: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: var(--text-main);
+    background: var(--off-white);
+    transition: border-color 0.18s, background 0.18s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--navy);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(10,26,92,0.08);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%236B7A9E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: var(--off-white);
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.18s;
+  }
+
+  .checkbox-row:hover { border-color: var(--navy); }
+
+  .checkbox-row input[type="checkbox"] {
+    width: 18px; height: 18px;
+    min-width: 18px;
+    margin-top: 1px;
+    accent-color: var(--navy);
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .checkbox-row p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .checkbox-row p a {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.1s;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover { background: var(--navy-mid); }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { background: var(--text-muted); cursor: not-allowed; }
+
+  .msg {
+    display: none;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .msg.success {
+    background: #E8F8F2;
+    color: var(--success);
+    border: 1px solid #A3DFC9;
+    display: block;
+  }
+
+  .msg.error {
+    background: #FDF0EF;
+    color: var(--error);
+    border: 1px solid #F0B8B3;
+    display: block;
+  }
+
+  .spinner {
+    display: none;
+    width: 20px; height: 20px;
+    border: 2.5px solid rgba(255,255,255,0.3);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+  .qr-section {
+    text-align: center;
+    padding: 24px 32px;
+  }
+
+  .qr-section p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  #qr-canvas {
+    border: 4px solid var(--white);
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(10,26,92,0.12);
+  }
+
+  .short-url-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    background: var(--off-white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+  }
+
+  .short-url-box code {
+    font-family: 'Barlow', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    word-break: break-all;
+  }
+
+  .copy-btn {
+    padding: 6px 14px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+
+  .copy-btn:hover { background: var(--navy-mid); }
+
+  @media (max-width: 600px) {
+    .header-inner { padding: 18px 20px; }
+    .form-wrapper { padding: 20px 14px 50px; }
+    .section-block { padding: 20px 18px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .header-title h1 { font-size: 20px; }
+  }
+
+  .required-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .required-note span { color: var(--gold); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>Orden de Trabajo</h1>
+      <p>Completa el formulario para registrar tu vehículo</p>
+    </div>
+  </div>
+</div>
+
+<div class="form-wrapper">
+  <p class="required-note">Los campos marcados con <span>*</span> son obligatorios.</p>
+
+  <div id="form-container">
+
+    <!-- Información del vehículo -->
+    <div class="section-block">
+      <div class="section-label"><span class="dot"></span> Información del vehículo</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Sede <span class="req">*</span></label>
+          <select id="sede" required>
+            <option value="">Selecciona una sede</option>
+            <option>Boutique Car</option>
+            <option>Sede Principal</option>
+            <option>Sede Norte</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Placa del vehículo <span class="req">*</span></label>
+          <input type="text" id="placa" placeholder="Ej. ABC 123" required>
+        </div>
+        <div class="field">
+          <label>Marca <span class="req">*</span></label>
+          <select id="marca" required>
+            <option value="">Selecciona una marca</option>
+            <option>Audi</option>
+            <option>BMW</option>
+            <option>Mercedes-Benz</option>
+            <option>Porsche</option>
+            <option>Ferrari</option>
+            <option>Lamborghini</option>
+            <option>Range Rover</option>
+            <option>Lexus</option>
+            <option>Tesla</option>
+            <option>Chevrolet</option>
+            <option>Ford</option>
+            <option>Mazda</option>
+            <option>Toyota</option>
+            <option>Volkswagen</option>
+            <option>Otra</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Línea / Serie <span class="req">*</span></label>
+          <input type="text" id="linea" placeholder="Ej. A4, Serie 3, GLE...">
+        </div>
+        <div class="field">
+          <label>Modelo (año) <span class="req">*</span></label>
+          <input type="text" id="modelo" placeholder="Ej. 2022" required>
+        </div>
+        <div class="field">
+          <label>Tipos de trabajo</label>
+          <select id="tipo_trabajo">
+            <option value="">Selecciona un tipo</option>
+            <option>Vinilado</option>
+            <option>Polarizado</option>
+            <option>Protección de pintura (PPF)</option>
+            <option>Detailing</option>
+            <option>Accesorios</option>
+            <option>Ceramic Coating</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>¿Cómo nos conoció? <span class="req">*</span></label>
+          <select id="como_conocio" required>
+            <option value="">Selecciona una opción</option>
+            <option>Instagram</option>
+            <option>Facebook</option>
+            <option>TikTok</option>
+            <option>Referido de un cliente</option>
+            <option>Google</option>
+            <option>WhatsApp</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Núm. turno</label>
+          <input type="text" id="num_turno" placeholder="Asignado en recepción">
+        </div>
+      </div>
+    </div>
+
+    <!-- Información del cliente -->
+    <div class="section-block">
+      <div class="section-label"><span class="dot"></span> Información del cliente</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Teléfono / WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="telefono" placeholder="Ej. 300 123 4567" required>
+        </div>
+        <div class="field">
+          <label>Número de documento <span class="req">*</span></label>
+          <input type="text" id="documento" placeholder="Cédula o NIT" required>
+        </div>
+        <div class="field">
+          <label>Nombre / Razón social <span class="req">*</span></label>
+          <input type="text" id="nombre" placeholder="Nombre completo o empresa" required>
+        </div>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" id="email" placeholder="correo@ejemplo.com">
+        </div>
+      </div>
+    </div>
+
+    <!-- Observaciones -->
+    <div class="section-block">
+      <div class="section-label"><span class="dot"></span> Observaciones iniciales</div>
+      <div class="field full">
+        <label>Observaciones del cliente</label>
+        <textarea id="observaciones" placeholder="Describe cualquier detalle, daño existente o solicitud especial sobre el vehículo..."></textarea>
+      </div>
+    </div>
+
+    <!-- Política -->
+    <div class="section-block">
+      <label class="checkbox-row">
+        <input type="checkbox" id="politica" required>
+        <p>Acepto la <a href="#" onclick="return false;">política de manejo de datos personales</a> de El Trapiche y autorizo el tratamiento de mi información para la prestación del servicio. <span class="req">*</span></p>
+      </label>
+
+      <div id="msg" class="msg"></div>
+
+      <button class="submit-btn" id="submit-btn" onclick="submitForm()" style="margin-top:20px;">
+        <span id="btn-text">Enviar Orden de Trabajo</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- QR & URL -->
+  <div class="section-block qr-section" id="qr-block" style="display:none;">
+    <div class="section-label" style="justify-content:center;"><span class="dot"></span> Comparte este formulario</div>
+    <canvas id="qr-canvas" width="160" height="160"></canvas>
+    <p>Escanea o comparte la URL con tus clientes</p>
+    <div class="short-url-box">
+      <code id="form-url">— configura tu URL aquí —</code>
+      <button class="copy-btn" onclick="copyUrl()">Copiar</button>
+    </div>
+    <p style="margin-top:10px; font-size:11px;">
+      💡 Para una URL corta personalizada usa <strong>Bitly</strong> o <strong>TinyURL</strong> con la dirección donde publiques este archivo.
+    </p>
+  </div>
+</div>
+
+<!-- QR Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+
+  // ─────────────────────────────────────────────────────────────────────────────
+  // CONFIGURACIÓN — edita solo estas dos líneas
+  // ─────────────────────────────────────────────────────────────────────────────
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbzpXGcA9eLfKm3VOPs_i7ZN1NR4zNElziKWxE0l3n9UaQdZ2wVLm16rjDrBSqpLtS1TiA/exec";  // Ver instrucciones abajo
+  const FORM_URL  = window.location.href;                // Se detecta automáticamente
+  // ─────────────────────────────────────────────────────────────────────────────
+
+  // Mostrar URL actual y generar QR
+  document.getElementById('form-url').textContent = FORM_URL;
+
+  try {
+    new QRCode(document.getElementById("qr-canvas"), {
+      text: FORM_URL,
+      width: 160,
+      height: 160,
+      colorDark: "#0A1A5C",
+      colorLight: "#FFFFFF",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } catch(e) {
+    document.getElementById('qr-canvas').insertAdjacentHTML('afterend',
+      '<p style="color:#C0392B;font-size:12px;margin-top:8px;">El QR se genera automáticamente cuando publiques el formulario en línea.</p>');
+  }
+
+  function copyUrl() {
+    navigator.clipboard.writeText(FORM_URL).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar', 2000);
+    });
+  }
+
+  async function submitForm() {
+    const get = id => document.getElementById(id).value.trim();
+
+    const fields = {
+      sede:          get('sede'),
+      placa:         get('placa').toUpperCase(),
+      marca:         get('marca'),
+      linea:         get('linea'),
+      modelo:        get('modelo'),
+      tipo_trabajo:  get('tipo_trabajo'),
+      como_conocio:  get('como_conocio'),
+      num_turno:     get('num_turno'),
+      telefono:      get('telefono'),
+      documento:     get('documento'),
+      nombre:        get('nombre'),
+      email:         get('email'),
+      observaciones: get('observaciones'),
+      acepto_politica: document.getElementById('politica').checked ? 'Sí' : 'No',
+      fecha_hora:    new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' })
+    };
+
+    // Validaciones básicas
+    const required = ['sede','placa','marca','linea','modelo','como_conocio','telefono','documento','nombre'];
+    for (const f of required) {
+      if (!fields[f]) {
+        showMsg('Por favor completa todos los campos obligatorios (*).', 'error');
+        return;
+      }
+    }
+
+    if (!document.getElementById('politica').checked) {
+      showMsg('Debes aceptar la política de manejo de datos para continuar.', 'error');
+      return;
+    }
+
+    // Validar email si fue ingresado
+    if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+      showMsg('El correo electrónico no parece válido. Verifícalo.', 'error');
+      return;
+    }
+
+    if (SHEET_URL === "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT") {
+      showMsg('⚙️ El formulario aún no está conectado a Google Sheets. Sigue las instrucciones del archivo INSTRUCCIONES.txt para configurarlo.', 'error');
+      return;
+    }
+
+    // Enviar
+    setLoading(true);
+    try {
+      const params = new URLSearchParams(fields);
+      await fetch(SHEET_URL + '?' + params.toString(), { method: 'GET', mode: 'no-cors' });
+      showMsg('✅ ¡Orden enviada correctamente! Nos pondremos en contacto contigo pronto.', 'success');
+      showPromo();
+      resetForm();
+    } catch(e) {
+      showMsg('Ocurrió un error al enviar. Verifica tu conexión e intenta de nuevo.', 'error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function showPromo() {
+    const existing = document.getElementById('promo-banner');
+    if (existing) return;
+    const banner = document.createElement('div');
+    banner.id = 'promo-banner';
+    banner.innerHTML = `
+      <div style="
+        background: linear-gradient(135deg, #0A1A5C 0%, #142480 100%);
+        border-radius: 14px;
+        border: 2px solid #C9A84C;
+        padding: 24px 28px;
+        margin-top: 20px;
+        text-align: center;
+        animation: fadeInUp 0.5s ease forwards;
+      ">
+        <div style="font-size: 28px; margin-bottom: 10px;">🚨</div>
+        <p style="
+          font-family: 'Barlow Condensed', sans-serif;
+          font-size: 20px;
+          font-weight: 700;
+          color: #C9A84C;
+          letter-spacing: 0.5px;
+          line-height: 1.3;
+          margin-bottom: 10px;
+          text-transform: uppercase;
+        ">¡Evita multas de 15 salarios mínimos!</p>
+        <p style="
+          font-family: 'Barlow', sans-serif;
+          font-size: 15px;
+          font-weight: 400;
+          color: rgba(255,255,255,0.90);
+          line-height: 1.6;
+          margin-bottom: 16px;
+        ">
+          Mantén tu kit de carretera vigente y viaja con total seguridad. 🛡️<br>
+          <strong style="color:#FFFFFF;">¡Pide el tuyo en Lujos El Trapiche y rueda tranquilo!</strong> 🚙💨
+        </p>
+        <a href="https://lujoseltrapiche.com" target="_blank" style="
+          display: inline-block;
+          background: #C9A84C;
+          color: #0A1A5C;
+          font-family: 'Barlow Condensed', sans-serif;
+          font-size: 14px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          text-decoration: none;
+          padding: 10px 24px;
+          border-radius: 8px;
+          transition: opacity 0.2s;
+        " onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+          Ver kits de carretera →
+        </a>
+      </div>
+    `;
+    document.getElementById('msg').insertAdjacentElement('afterend', banner);
+    banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function showMsg(text, type) {
+    const el = document.getElementById('msg');
+    el.textContent = text;
+    el.className = 'msg ' + type;
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    setTimeout(() => el.className = 'msg', 6000);
+  }
+
+  function setLoading(loading) {
+    document.getElementById('btn-text').style.display = loading ? 'none' : 'inline';
+    document.getElementById('spinner').style.display  = loading ? 'block' : 'none';
+    document.getElementById('submit-btn').disabled = loading;
+  }
+
+  function resetForm() {
+    ['sede','marca','tipo_trabajo','como_conocio'].forEach(id => document.getElementById(id).value = '');
+    ['placa','linea','modelo','num_turno','telefono','documento','nombre','email','observaciones']
+      .forEach(id => document.getElementById(id).value = '');
+    document.getElementById('politica').checked = false;
+  }
+</script>
+
+</body>
+</html>
